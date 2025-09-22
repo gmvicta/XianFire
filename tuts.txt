@@ -1,0 +1,43 @@
+# make a new folder
+-- mkdir xianfire-firebase-app && cd xianfire-firebase-app
+
+# init and install deps
+-- npm init -y
+-- npm install express ejs dotenv
+
+# client-side firebase SDKs (served to the browser)
+-- npm install firebase
+
+-----------------------------------------------------------------------------------------------------------
+
+# Project structure
+xianfire-firebase-app/
+├─ server.js
+├─ .env
+├─ package.json
+├─ views/
+│  ├─ layout.ejs
+│  ├─ login.ejs
+│  ├─ register.ejs
+│  └─ dashboard.ejs
+├─ public/
+│  ├─ styles.css
+│  └─ js/
+│     ├─ firebase-init.js
+│     ├─ auth.js
+│     ├─ guard.js
+│     └─ dashboard.js
+
+-----------------------------------------------------------------------------------------------------------
+
+# Firestore Rules
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read: if request.auth != null; // show table
+      allow create: if request.auth != null && request.auth.uid == uid;
+      allow update, delete: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

@@ -1,0 +1,68 @@
+<%- include("partials/header", { title }) %>
+
+<section class="card">
+  <h1>Login</h1>
+
+  <!-- Turn off autofill at the form level -->
+  <form id="loginForm" autocomplete="off">
+    <!-- Honeypots (stops Chrome/Edge from forcing autofill) -->
+    <input type="text" style="display:none" tabindex="-1" aria-hidden="true" autocomplete="username">
+    <input type="password" style="display:none" tabindex="-1" aria-hidden="true" autocomplete="new-password">
+
+    <label>Email</label>
+    <input
+      type="email"
+      id="loginEmail"
+      name="loginEmail"
+      autocomplete="off"
+      autocapitalize="none"
+      spellcheck="false"
+      inputmode="email"
+      required
+    />
+
+    <label>Password</label>
+    <div class="input-wrap">
+      <input
+        type="password"
+        id="loginPassword"
+        name="loginPassword"
+        autocomplete="new-password"
+        required
+      />
+      <button type="button" id="togglePwd" class="btn btn--ghost eye-btn" aria-label="Show password">👁</button>
+    </div>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <p>Don't have an account? <a href="/register">Register</a></p>
+  <p id="loginError" class="error"></p>
+</section>
+
+<!-- use type="module" so ES module imports work in the browser -->
+<script type="module" src="/js/firebase-init.js"></script>
+<script type="module" src="/js/auth.js"></script>
+
+<!-- Clear any prefilled values & wire up the eye toggle -->
+<script>
+  window.addEventListener('pageshow', () => {
+    const email = document.getElementById('loginEmail');
+    const pass  = document.getElementById('loginPassword');
+    if (email) email.value = '';
+    if (pass)  pass.value  = '';
+  });
+
+  const toggleBtn = document.getElementById('togglePwd');
+  const pwdInput  = document.getElementById('loginPassword');
+  if (toggleBtn && pwdInput) {
+    toggleBtn.addEventListener('click', () => {
+      const isHidden = pwdInput.type === 'password';
+      pwdInput.type = isHidden ? 'text' : 'password';
+      toggleBtn.textContent = isHidden ? '🙈' : '👁';
+      toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+    });
+  }
+</script>
+
+<%- include("partials/footer") %>

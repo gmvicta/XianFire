@@ -1,0 +1,198 @@
+/* ========== Base ========== */
+:root {
+  color-scheme: dark light;
+  --bg: #0b1220;
+  --card: #111827;
+  --border: #374151;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --table-row-hover: #0f172a;
+
+  --green: #10b981;   /* primary */
+  --green-text: #062a24;
+  --red: #ef4444;     /* danger  */
+  --link: #22d3ee;
+
+  --radius: 12px;
+  --shadow: 0 6px 24px rgba(0,0,0,0.25);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== Layout ========== */
+.container { max-width: 980px; margin: 40px auto; padding: 0 16px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.row { display: flex; gap: 12px; align-items: center; }
+.between { justify-content: space-between; }
+.end { justify-content: flex-end; }
+.align-center { align-items: center; }
+.toolbar { display:flex; gap:12px; align-items:center; }
+
+h1 { margin: 0 0 12px; font-size: 2.25rem; line-height: 1.15; letter-spacing: .3px; }
+h2 { margin: 16px 0 16px; font-size: 1.5rem; line-height: 1.2; letter-spacing: .2px; }
+
+.muted { opacity: .75; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ========== Forms ========== */
+label {
+  display: block;
+  margin: 10px 0 6px;
+  font-size: .9rem;
+  color: var(--muted);
+}
+input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: #fff;
+  outline: none;
+}
+input:focus-visible {
+  border-color: var(--link);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25);
+}
+
+/* ========== Buttons ========== */
+/* Keep your old green default for plain buttons on auth pages */
+button:not(.btn) {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green);
+  color: var(--green-text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* New variants for dashboard */
+.btn {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #1f2937;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform .04s ease, filter .15s ease, opacity .2s ease;
+}
+.btn:active { transform: translateY(1px); }
+
+.btn--primary { background: var(--green); color: var(--green-text); font-weight: 700; }
+.btn--danger  { background: var(--red);   color: #fff;             font-weight: 700; }
+.btn--ghost   { background: transparent; border: 1px solid var(--border); }
+
+.btn--primary:hover { filter: brightness(.95); }
+.btn--danger:hover  { filter: brightness(.95); }
+.btn--ghost:hover   { background: #0e1527; }
+
+/* Ensure variants override generic button rule */
+button.btn--primary, .btn.btn--primary { background: var(--green) !important; color: var(--green-text) !important; }
+button.btn--danger,  .btn.btn--danger  { background: var(--red)   !important; color: #fff             !important; }
+
+/* ========== Table ========== */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  table-layout: fixed;                 /* lock to colgroup widths */
+}
+.table th,
+.table td {
+  border-bottom: 1px solid #1f2937;
+  padding: 14px 14px;
+  font-size: .98rem;
+  vertical-align: middle;
+  text-align: left;                    /* left align by default */
+  line-height: 1.35;
+}
+.table thead th { font-weight: 700; }
+.table tr:hover { background: var(--table-row-hover); }
+
+/* Actions column locked/right aligned */
+.th-actions,
+.td-actions {
+  text-align: right !important;
+  width: 12%;                          /* match <colgroup> */
+  white-space: nowrap;
+}
+.td-actions .row { justify-content: flex-end; gap: 12px; }
+
+/* Long emails truncate instead of wrapping */
+.table td:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ========== Feedback ========== */
+.error { color: #fca5a5; margin-top: 10px; min-height: 20px; }
+
+/* ========== Modal ========== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-content {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+[hidden] { display: none !important; }
+
+/* ========== Responsive ========== */
+@media (max-width: 640px) {
+  .container { margin: 20px auto; }
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.25rem; }
+
+  /* Let actions wrap on small screens */
+  .th-actions, .td-actions { text-align: left; width: auto; }
+  .td-actions .row { justify-content: flex-start; flex-wrap: wrap; }
+
+  /* Let email wrap if screen is very narrow */
+  .table td:nth-child(2) {
+    white-space: normal;
+  }
+}
+/* Login: eye button inside password field */
+.input-wrap { position: relative; }
+.input-wrap input { padding-right: 46px; } /* make space for the eye */
+.eye-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid var(--border);
+  line-height: 1;
+}
+.eye-btn:hover { background: #0e1527; }

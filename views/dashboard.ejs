@@ -1,0 +1,53 @@
+<%- include("partials/header", { title }) %>
+
+<section class="card">
+  <div class="row between align-center">
+    <h1>Dashboard</h1>
+    <div class="toolbar">
+      <span id="currentUserEmail" class="muted"></span>
+      <button id="logoutBtn" class="btn btn--danger">Logout</button>
+    </div>
+  </div>
+
+  <h2>Users</h2>
+  <table class="table" id="usersTable">
+    <colgroup>
+      <col style="width:44%">
+      <col style="width:44%">
+      <col style="width:12%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Full name</th>
+        <th>Email</th>
+        <th class="th-actions">Actions</th>
+      </tr>
+    </thead>
+    <tbody id="usersTbody"></tbody>
+  </table>
+</section>
+
+<!-- Edit Modal -->
+<div class="modal" id="editModal" hidden>
+  <div class="modal-content">
+    <h3>Edit User</h3>
+    <form id="editForm">
+      <input type="hidden" id="editUid" />
+      <label>Full name</label>
+      <input type="text" id="editFullname" required />
+      <label>Email</label>
+      <input type="email" id="editEmail" required />
+      <div class="row end" style="margin-top:12px">
+        <button type="button" id="cancelEdit" class="btn">Cancel</button>
+        <button type="submit" class="btn btn--primary">Save</button>
+      </div>
+      <p id="editError" class="error"></p>
+    </form>
+  </div>
+</div>
+
+<script type="module" src="/js/firebase-init.js"></script>
+<script type="module" src="/js/guard.js"></script>
+<script type="module" src="/js/dashboard.js"></script>
+
+<%- include("partials/footer") %>
